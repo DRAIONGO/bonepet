@@ -1,0 +1,44 @@
+{
+  "bonepet_version": "1.0.0",
+  "weights_license": "CC-BY-NC-SA-4.0",
+  "training_data_release_sha256": "c7e896313f33cda17fb29ecbee5ace3033c77a4544af101a353eb06696eae919",
+  "models": {
+    "A": {
+      "name": "BaseUNet",
+      "description": "Randomly initialized 3D U-Net SUV regressor",
+      "file": "A.pt",
+      "sha256": "1a8c7ccdf3f59e319240c6479aeeae09c88a4ce2e931801f8e7deafb75af797e",
+      "step": 4000,
+      "source_checkpoint_sha256": "135fe2301e0de0985dada72418568a4df533cf6386df761422b1793419b87fb3"
+    },
+    "B": {
+      "name": "BonePT",
+      "description": "3D U-Net SUV regressor initialized from BoneMet-CT (Task503, fold 0) with L2-SP",
+      "file": "B.pt",
+      "sha256": "7acb3d9a6c05387d9abb61883c58c42e3f44df1e43c7ff5e63eb9f95f8eba2a7",
+      "step": 4000,
+      "source_checkpoint_sha256": "52513ddaeb5516729fedabf76b01d53238f73003fa356c16cb1c86f208e2e908"
+    },
+    "E": {
+      "name": "DualExp",
+      "description": "Routed dual-expert network (background expert, high-uptake expert, CT router)",
+      "file": "E.pt",
+      "sha256": "bb9f96575a3fee436bcaf76d10de88f89983fcc6364d7232d01a01e4c64323c6",
+      "step": 4000,
+      "source_checkpoint_sha256": "f31bb86b9ae9648c5d87f4773e957bd9843359d091df0a8b9d0bf58a56dd1707"
+    },
+    "router": {
+      "name": "CT router",
+      "description": "Frozen CT-only high-uptake classifier used for the CT-derived score",
+      "file": "router.pt",
+      "sha256": "35a30abbf840db087ed7a80bd34638baf1f7c17d48971751e792b8ae2f4f219b",
+      "step": 11000,
+      "source_model_sha256": "05dd33a2415bdaa6f559593bf189b5fe4491f7f4235299067a000d45b16f51b9",
+      "source_training_checkpoint_sha256": "904b788f4d777f3805a721347729a446eb90daeb0199b388fb9c22cb5bc56acc",
+      "score_thresholds_used_in_paper": [
+        0.361328125,
+        0.69921875
+      ]
+    }
+  }
+}

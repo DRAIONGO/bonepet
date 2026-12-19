@@ -1,0 +1,10 @@
+__pycache__/
+*.egg-info/
+build/
+dist/
+.venv/
+tmp/
+# Model weights are distributed as GitHub Release assets (see README).
+weights/*.pt
+*.nii
+*.nii.gz

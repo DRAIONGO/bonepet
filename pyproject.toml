@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bonepet"
+version = "1.0.0"
+description = "BonePet: CT-only voxel-wise estimation of bone [18F]FDG SUVbw (inference code)"
+readme = "README.md"
+license = { text = "PolyForm-Noncommercial-1.0.0" }
+requires-python = ">=3.11"
+dependencies = [
+  "torch>=2.6,<3",
+  "numpy>=1.26,<3",
+  "scipy>=1.11,<2",
+  "nibabel>=5.2,<6",
+  "nnunet==1.7.1",
+]
+
+[project.urls]
+Repository = "https://github.com/DRAIONGO/bonepet"
+
+[project.scripts]
+bonepet = "bone_pet.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
